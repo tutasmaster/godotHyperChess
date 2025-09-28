@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://242r1ijyoybm"]
+
+[ext_resource type="Script" uid="uid://cfrsa4cwq05ry" path="res://Scripts/Networking/PlayerObject.gd" id="1_c1snf"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_c1snf"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_c1snf")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_c1snf")

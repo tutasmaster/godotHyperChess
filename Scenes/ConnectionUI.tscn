@@ -1,0 +1,77 @@
+[gd_scene load_steps=2 format=3 uid="uid://otlwvbmtb8f1"]
+
+[ext_resource type="Script" uid="uid://birfr0kvd0kit" path="res://Scripts/UI/ConnectionUI.gd" id="1_5eaeb"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5eaeb")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="NICK_CONTAINER" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/NICK_CONTAINER"]
+layout_mode = 2
+text = "NICKNAME:"
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/NICK_CONTAINER"]
+layout_mode = 2
+text = "PLAYER"
+
+[node name="ADDRESS_CONTAINER" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/ADDRESS_CONTAINER"]
+layout_mode = 2
+text = "IP ADDRESS:"
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/ADDRESS_CONTAINER"]
+custom_minimum_size = Vector2(85.85, 0)
+layout_mode = 2
+text = "localhost"
+
+[node name="LineEdit2" type="LineEdit" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/ADDRESS_CONTAINER"]
+layout_mode = 2
+text = "7777"
+
+[node name="MULTIPLAYER_OPTIONS" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="HOST" type="Button" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/MULTIPLAYER_OPTIONS"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "HOST"
+
+[node name="JOIN" type="Button" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/MULTIPLAYER_OPTIONS"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "JOIN"
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/MULTIPLAYER_OPTIONS/HOST" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/MULTIPLAYER_OPTIONS/JOIN" to="." method="_on_join_pressed"]

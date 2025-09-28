@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxyqe71y4n3o4"]
+
+[ext_resource type="Material" uid="uid://dxwv8e2s1psnu" path="res://Assets/Materials/TileWhite.tres" id="1_1pf63"]
+[ext_resource type="Script" uid="uid://btdriji5wurnd" path="res://Scripts/Networking/LocalTile.gd" id="2_luwg4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mi782"]
+size = Vector2(1, 1)
+center_offset = Vector3(0.5, 0, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1pf63"]
+size = Vector3(1, 0.51586914, 1)
+
+[node name="Node3D" type="MeshInstance3D"]
+mesh = SubResource("PlaneMesh_mi782")
+surface_material_override/0 = ExtResource("1_1pf63")
+script = ExtResource("2_luwg4")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.24610841, 0.5)
+shape = SubResource("BoxShape3D_1pf63")
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

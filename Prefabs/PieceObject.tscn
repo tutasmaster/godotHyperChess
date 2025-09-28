@@ -1,0 +1,218 @@
+[gd_scene load_steps=23 format=3 uid="uid://cc8oc3afbec47"]
+
+[ext_resource type="Script" uid="uid://cdcfma1dgvsxi" path="res://Scripts/Networking/LocalPiece.gd" id="1_367ck"]
+[ext_resource type="PackedScene" uid="uid://02i6rm765qvt" path="res://Assets/Models/King.glb" id="2_vec3j"]
+[ext_resource type="PackedScene" uid="uid://c18dvyhdtip7y" path="res://Assets/Models/Queen.glb" id="2_wxg6j"]
+[ext_resource type="Material" uid="uid://dftnc50q0gwhg" path="res://Assets/Materials/RedPlayer.tres" id="3_bfsav"]
+[ext_resource type="PackedScene" uid="uid://ddhyn3hjhv0tk" path="res://Assets/Models/Bishop.glb" id="5_ihlcn"]
+[ext_resource type="AudioStream" uid="uid://f7sklioi8fk3" path="res://Assets/Sound/stone_sliding.wav" id="5_qg2rh"]
+[ext_resource type="PackedScene" uid="uid://cvcrrhebhdsyi" path="res://Assets/Models/Rook.glb" id="6_j4773"]
+[ext_resource type="PackedScene" uid="uid://chq5nfwxvdx3p" path="res://Assets/Models/Knight.glb" id="7_esop7"]
+[ext_resource type="PackedScene" uid="uid://b2tqet8n10yre" path="res://Assets/Models/Pawn.glb" id="8_bg5tk"]
+[ext_resource type="AudioStream" uid="uid://ba4oulojtupe8" path="res://Assets/Sound/wallsplat.mp3" id="8_j4773"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wxg6j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4v3pt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63tvv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vnuv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2k80"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j67sn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j4773"]
+radius = 0.37109375
+
+[sub_resource type="Animation" id="Animation_ihlcn"]
+resource_name = "Death"
+length = 1.5
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Models")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array()
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Models:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.27, 0.61, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.27872738, -0.3411076, 0.027236775), Vector3(-0.4595801, 0.24963444, 0), Vector3(-1.1868862, -0.12602085, 1.5071884)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label3D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show"
+}, {
+"args": [],
+"method": &"hide"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Models:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j4773"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Models:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Models:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_esop7"]
+_data = {
+&"Death": SubResource("Animation_ihlcn"),
+&"RESET": SubResource("Animation_j4773")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bg5tk"]
+albedo_color = Color(0.39674017, 0, 0.11634643, 1)
+emission = Color(0.5029858, 0, 0.10139764, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4v3pt"]
+material = SubResource("StandardMaterial3D_bg5tk")
+size = Vector3(0.05, 0.05, 0.05)
+
+[node name="PIECE" type="Node3D"]
+script = ExtResource("1_367ck")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_wxg6j")
+
+[node name="Models" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="King2" parent="Models" instance=ExtResource("2_vec3j")]
+transform = Transform3D(0.779, 0, 0, 0, 0.779, 0, 0, 0, 0.779, 0, 0, 0)
+
+[node name="King" parent="Models/King2" index="0"]
+transform = Transform3D(0.5, 0, 0, 0, 0.20000021, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Queen2" parent="Models" instance=ExtResource("2_wxg6j")]
+transform = Transform3D(0.77893233, 0, 0, 0, 0.77893233, 0, 0, 0, 0.77893233, 0, 0, 0)
+
+[node name="Queen" parent="Models/Queen2" index="0"]
+surface_material_override/0 = ExtResource("3_bfsav")
+
+[node name="Bishop2" parent="Models" instance=ExtResource("5_ihlcn")]
+transform = Transform3D(0.779, 0, 0, 0, 0.779, 0, 0, 0, 0.779, 2.2144809, 0, 0.005178094)
+
+[node name="Bishop" parent="Models/Bishop2" index="0"]
+transform = Transform3D(0.5, 0, 0, 0, 0.20000021, 0, 0, 0, 0.5, 0.021008253, 0, 0)
+
+[node name="Rook2" parent="Models" instance=ExtResource("6_j4773")]
+transform = Transform3D(0.779, 0, 0, 0, 0.779, 0, 0, 0, 0.779, 6.2326045, 0, 0.007193804)
+
+[node name="Knight2" parent="Models" instance=ExtResource("7_esop7")]
+
+[node name="Knight" parent="Models/Knight2" index="0"]
+transform = Transform3D(0.38932163, 0, 0, 0, 0.15572882, 0, 0, 0, 0.38932163, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_4v3pt")
+surface_material_override/1 = SubResource("StandardMaterial3D_63tvv")
+surface_material_override/2 = SubResource("StandardMaterial3D_3vnuv")
+surface_material_override/3 = SubResource("StandardMaterial3D_f2k80")
+
+[node name="Pawn2" parent="Models" instance=ExtResource("8_bg5tk")]
+
+[node name="Pawn" parent="Models/Pawn2" index="0"]
+transform = Transform3D(0.39353806, 0, 0, 0, 0.15741539, 0, 0, 0, 0.39353806, 1.547081, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_j67sn")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025939941, 0, -0.03173828)
+shape = SubResource("CapsuleShape3D_j4773")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44315487, 0, 0.40918255)
+stream = ExtResource("5_qg2rh")
+bus = &"Stone"
+
+[node name="Splat" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44315487, 0, 0.40918255)
+stream = ExtResource("8_j4773")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_esop7")
+}
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50205255, 1.1987509, 0.47691727)
+visible = false
+billboard = 1
+no_depth_test = true
+text = "SLAY"
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Label3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.82805514, 0)
+amount = 32
+mesh = SubResource("BoxMesh_4v3pt")
+direction = Vector3(0, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]
+
+[editable path="Models/King2"]
+[editable path="Models/Queen2"]
+[editable path="Models/Bishop2"]
+[editable path="Models/Rook2"]
+[editable path="Models/Knight2"]
+[editable path="Models/Pawn2"]
